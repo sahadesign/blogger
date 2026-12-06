@@ -1,4 +1,4 @@
-# django_project 
+# blogger_project 
 
 The website is currently down due to an error in deployment.
 
