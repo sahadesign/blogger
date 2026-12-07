@@ -36,7 +36,10 @@
               {% if user.is_authenticated %}
                 <a class="nav-item nav-link" href="{% url 'post-create' %}">New Post</a>
                 <a class="nav-item nav-link" href="{% url 'profile' %}">Profile</a>
-                <a class="nav-item nav-link" href="{% url 'logout' %}">Logout</a>
+                <form action="{% url 'logout' %}" method="post" class="form-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="nav-item nav-link btn btn-link">Logout</button>
+                </form>
               {% else %}
                 <a class="nav-item nav-link" href="{% url 'login' %}">Login</a>
                 <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
@@ -78,8 +81,8 @@
     <!-- Footer -->
     <footer>
       <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
-        © 2022 Copyright:
-        <a class="text-reset fw-bold" href="#">www.Blogger.com</a>
+        © 2026 Copyright:
+        <a class="text-reset fw-bold" href="#">www.blogger.com</a>
       </div>
     </footer>
     <!-- Footer -->
