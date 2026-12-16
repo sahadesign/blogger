@@ -1,17 +1,24 @@
 {% extends "blog/base.html" %}
 {% block content %}
-    <h1 class="mb-3">Posts by {{ view.kwargs.username }} ({{ page_obj.paginator.count }})</h1>
+    <header class="page-heading">
+      <div>
+        <h1>Posts by {{ view.kwargs.username }}</h1>
+        <p>Articles shared by this author.</p>
+      </div>
+      <span class="page-count">{{ page_obj.paginator.count }} post{{ page_obj.paginator.count|pluralize }}</span>
+    </header>
     {% for post in posts %}
-        <article class="media content-section">
-          <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}">
-          <div class="media-body">
+        <article class="content-section post-card">
+          <header class="post-author">
+            <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}" alt="">
             <div class="article-metadata">
-              <a class="mr-2" href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
-              <small class="text-muted">{{ post.date_posted|date:"F d, Y" }}</small>
+              <a href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
+              <small>{{ post.date_posted|date:"F d, Y" }}</small>
             </div>
-            <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
-            <p class="article-content">{{ post.content }}</p>
-          </div>
+          </header>
+          <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
+          <p class="article-content">{{ post.content|truncatewords:55 }}</p>
+          <a class="read-more" href="{% url 'post-detail' post.id %}">Read article <span aria-hidden="true">&rarr;</span></a>
         </article>
     {% endfor %}
     {% if is_paginated %}

@@ -10,7 +10,11 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
-    <link rel="stylesheet" type="text/css" href="{% static 'blog/main.css' %}?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'blog/main.css' %}?v=9">
 
     {% if title %}
         <title>Blogger - {{ title }}</title>
@@ -20,29 +24,32 @@
 </head>
 <body>
     <header class="site-header">
-      <nav class="navbar navbar-expand-md navbar-dark bg-steel fixed-top">
+      <nav class="navbar navbar-expand-md navbar-light site-navbar">
         <div class="container">
-          <a class="navbar-brand mr-4" href="{% url 'blog-home' %}">Blogger</a>
+          <a class="navbar-brand" href="{% url 'blog-home' %}">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            Blogger
+          </a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggle" aria-controls="navbarToggle" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="navbarToggle">
             <div class="navbar-nav mr-auto">
-              <a class="nav-item nav-link" href="{% url 'blog-home' %}">Home</a>
-              <a class="nav-item nav-link" href="{% url 'blog-about' %}">About</a>
+              <a class="nav-item nav-link {% if request.resolver_match.url_name == 'blog-home' %}active{% endif %}" href="{% url 'blog-home' %}">Home</a>
+              <a class="nav-item nav-link {% if request.resolver_match.url_name == 'blog-about' %}active{% endif %}" href="{% url 'blog-about' %}">About</a>
             </div>
             <!-- Navbar Right Side -->
             <div class="navbar-nav">
               {% if user.is_authenticated %}
-                <a class="nav-item nav-link" href="{% url 'post-create' %}">New Post</a>
-                <a class="nav-item nav-link" href="{% url 'profile' %}">Profile</a>
+                <a class="nav-item nav-link nav-cta" href="{% url 'post-create' %}">New Post</a>
+                <a class="nav-item nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'profile' %}">Profile</a>
                 <form action="{% url 'logout' %}" method="post" class="form-inline">
                   {% csrf_token %}
-                  <button type="submit" class="nav-item nav-link btn btn-link">Logout</button>
+                  <button type="submit" class="nav-item nav-link btn btn-link logout-link">Logout</button>
                 </form>
               {% else %}
                 <a class="nav-item nav-link" href="{% url 'login' %}">Login</a>
-                <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
+                <a class="nav-item nav-link nav-cta" href="{% url 'register' %}">Register</a>
               {% endif %}
             </div>
           </div>
@@ -63,29 +70,26 @@
           <br>
         </div>
         <div class="col-md-4">
-          <div class="content-section">
+          <aside class="content-section sidebar-card">
             <h3>Our Sidebar</h3>
-            <p class='text-muted'>You can put any information here you'd like.
-              <ul class="list-group">
-                <li class="list-group-item list-group-item-light">Latest Posts</li>
-                <li class="list-group-item list-group-item-light">Announcements</li>
-                <li class="list-group-item list-group-item-light">Calendars</li>
-                <li class="list-group-item list-group-item-light">etc</li>
-              </ul>
-            </p>
-          </div>
+            <p class="text-muted">You can put any information here you'd like.</p>
+            <ul class="list-group sidebar-list">
+              <li class="list-group-item">Latest Posts</li>
+              <li class="list-group-item">Announcements</li>
+              <li class="list-group-item">Calendars</li>
+              <li class="list-group-item">Archives &amp; Tags</li>
+            </ul>
+          </aside>
         </div>
       </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-      <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+    <footer class="site-footer">
+      <div class="site-footer-inner">
         © 2026 Copyright:
-        <a class="text-reset fw-bold" href="#">www.blogger.com</a>
+        <a href="#">www.blogger.com</a>
       </div>
     </footer>
-    <!-- Footer -->
 
     <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->

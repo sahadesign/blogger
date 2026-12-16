@@ -1,49 +1,46 @@
 {% extends "blog/base.html" %}
 {% block content %}
-    <article class="media content-section">
-        <img class="rounded-circle article-img"src="{{ object.author.profile.image.url }}">
-        <div class="media-body">
+    <article class="content-section post-detail">
+      <header class="post-author">
+        <img class="rounded-circle article-img" src="{{ object.author.profile.image.url }}" alt="">
         <div class="article-metadata">
-            <a class="mr-2" href="{% url 'user-posts' object.author.username %}">{{ object.author }}</a>
-            <small class="text-muted">{{ object.date_posted|date:"F d, Y" }}</small>
-            {% if object.author == user %}
-                <div>
-                    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'post-update' object.id %}">Update</a>
-                    <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'post-delete' object.id %}">Delete</a>
-                </div>
-            {% endif %}
+          <a href="{% url 'user-posts' object.author.username %}">{{ object.author }}</a>
+          <small>{{ object.date_posted|date:"F d, Y" }}</small>
         </div>
-        <h2 class="article-title">{{ object.title }}</h2>
-        <p class="article-content">{{ object.content }}</p>
-        </div>
-    </article>
-    <br>
-    <Button class="btn btn-outline-secondary"> 
-        <a href="{% url 'like_post' post.id %}">Like</a>
-    </Button>
-    <p>Likes: {{ object.total_likes }}</p>
-    <br>
-    <!--COMMENTS-->
-    <div>
-        <h2>Comments</h2>
-        {% if not post.comments.all %}
-            <div>
-                No Comments Yet! <a href="#"> Add Comment </a>
-                <br>
-            </div>
-        {% else %}
-        <a href="#"> Add Comment </a>
-            <br>
-            {% for comment in post.comments.all %}
-            <strong>
-                {{ comment.name }} - 
-                {{ comment.created_on }}
-            </strong> 
-            <br>
-                {{ comment.body }}
-            {% endfor %}             
+        {% if object.author == user %}
+          <div class="post-owner-actions">
+            <a class="btn btn-secondary btn-sm" href="{% url 'post-update' object.id %}">Update</a>
+            <a class="btn btn-danger btn-sm" href="{% url 'post-delete' object.id %}">Delete</a>
+          </div>
         {% endif %}
-        <br>
-    </div>
-    <br>
+      </header>
+      <h1 class="article-title post-detail-title">{{ object.title }}</h1>
+      <div class="article-content post-body">{{ object.content }}</div>
+      <div class="post-actions">
+        <div class="post-like-group">
+          <a class="btn btn-outline-secondary like-button" href="{% url 'like_post' post.id %}">♡ Like</a>
+          <span>{{ likes_count }} likes</span>
+        </div>
+        <a class="comment-count" href="#comments">{{ post.comments.count }} comments</a>
+      </div>
+    </article>
+    <section class="content-section comments-section" id="comments">
+      <header class="section-heading">
+        <h2>Comments</h2>
+        <span>{{ post.comments.count }} response{{ post.comments.count|pluralize }}</span>
+      </header>
+      {% if not post.comments.all %}
+        <p class="text-muted">No comments yet.</p>
+      {% else %}
+        {% for comment in post.comments.all %}
+          <article class="comment-item">
+            <div class="comment-meta">
+              <strong>{{ comment.name }}</strong>
+              <time>{{ comment.created_on|date:"M. d, Y, g:i a" }}</time>
+            </div>
+            <p>{{ comment.body }}</p>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </section>
 {% endblock content %}
