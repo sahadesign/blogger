@@ -12,6 +12,7 @@ from django.views.generic import (
     DeleteView,
 )
 from .models import Post, Comment, Like
+from .forms import CommentForm
 
 def home(request):
     context = {
@@ -54,8 +55,15 @@ class PostCreateView(LoginRequiredMixin, CreateView):
 
 class PostCommentView(LoginRequiredMixin, CreateView):
     model = Comment
-    template_name = 'add_comment.html'
-    fields = '__all__'
+    template_name = 'blog/add_comment.html'
+    form_class = CommentForm
+
+    def form_valid(self, form):
+        form.instance.post = get_object_or_404(Post, pk=self.kwargs['pk'])
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse('post-detail', kwargs={'pk': self.kwargs['pk']})
 
 def like_post(request, post_id):
     post = get_object_or_404(Post, id=post_id)

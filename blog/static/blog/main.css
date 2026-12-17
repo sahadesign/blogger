@@ -13,7 +13,8 @@
   --border-hairline: #CBD5E1;
   --border-hover: #94A3B8;
   --danger: #DC2626;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bs-body-bg: var(--bg-surface);
   --bs-body-color: var(--text-primary);
   --bs-border-color: var(--border-hairline);
@@ -30,7 +31,7 @@ body {
   flex-direction: column;
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
 }
 
 h1,
@@ -267,6 +268,37 @@ a:hover {
   font-size: 0.78rem;
 }
 
+.post-card .article-metadata {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-meta-line,
+.post-stats {
+  display: flex;
+  align-items: center;
+}
+
+.post-meta-line {
+  gap: 0.75rem;
+}
+
+.post-stats {
+  gap: 0.75rem;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.post-stats small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.post-stats .material-symbols-outlined {
+  font-size: 1.1rem;
+}
+
 .article-title {
   color: var(--text-primary);
 }
@@ -283,7 +315,7 @@ a:hover {
 }
 
 .article-content {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.1rem;
   color: var(--text-muted);
   line-height: 1.65;
   white-space: pre-line;
@@ -333,6 +365,9 @@ a:hover {
   border-color: var(--border-hairline);
   background: var(--bg-surface-card);
   color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .like-button:hover {
@@ -357,9 +392,16 @@ a:hover {
   margin-bottom: 1rem;
 }
 
-.section-heading h2 {
+.add-comment-button {
+  background: var(--bg-surface-card);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+}
+
+.section-heading h3 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 2 rem;
 }
 
 .comment-item {

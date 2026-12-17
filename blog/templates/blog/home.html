@@ -12,13 +12,18 @@
           <header class="post-author">
             <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}" alt="">
             <div class="article-metadata">
-              <a href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
+              <div class="post-meta-line">
+                <a href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
+                <div class="post-stats">
+                  <small><span class="material-symbols-outlined">comment</span> {{ post.comments.count }}</small>
+                  <small><span class="material-symbols-outlined">thumb_up</span>{{ post.likes.count }}</small>
+                </div>
+              </div>
               <small>{{ post.date_posted|date:"F d, Y" }}</small>
             </div>
           </header>
           <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
           <p class="article-content">{{ post.content|truncatewords:55 }}</p>
-          <a class="read-more" href="{% url 'post-detail' post.id %}">Read article <span aria-hidden="true">&rarr;</span></a>
         </article>
     {% endfor %}
     {% if is_paginated %}

@@ -18,16 +18,18 @@
       <div class="article-content post-body">{{ object.content }}</div>
       <div class="post-actions">
         <div class="post-like-group">
-          <a class="btn btn-outline-secondary like-button" href="{% url 'like_post' post.id %}">♡ Like</a>
-          <span>{{ likes_count }} likes</span>
+          <a class="btn btn-outline-secondary like-button" href="{% url 'like_post' post.id %}">
+             <span class="material-symbols-outlined">thumb_up</span> {{ likes_count }}
+          </a>
         </div>
-        <a class="comment-count" href="#comments">{{ post.comments.count }} comments</a>
       </div>
     </article>
     <section class="content-section comments-section" id="comments">
       <header class="section-heading">
-        <h2>Comments</h2>
-        <span>{{ post.comments.count }} response{{ post.comments.count|pluralize }}</span>
+        <h3>{{ post.comments.count }} comments</h3>
+        <a class="btn add-comment-button" href="{% url 'add-comment' post.pk %}">
+          <span class="material-symbols-outlined">add</span>
+        </a>
       </header>
       {% if not post.comments.all %}
         <p class="text-muted">No comments yet.</p>
@@ -36,7 +38,7 @@
           <article class="comment-item">
             <div class="comment-meta">
               <strong>{{ comment.name }}</strong>
-              <time>{{ comment.created_on|date:"M. d, Y, g:i a" }}</time>
+              <time>{{ comment.created_on|date:"F d, Y" }}</time>
             </div>
             <p>{{ comment.body }}</p>
           </article>
