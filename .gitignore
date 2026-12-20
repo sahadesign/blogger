@@ -2,6 +2,7 @@
 .env
 __pycache__
 *.sqlite3
+staticfiles/
 
 tests.py
 test_*.py

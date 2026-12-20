@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: blogger
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn blogger_project.wsgi:application
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false

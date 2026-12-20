@@ -1,4 +1,5 @@
 {% extends "blog/base.html" %}
+{% load static %}
 {% block content %}
     <header class="page-heading">
       <div>
@@ -10,7 +11,7 @@
     {% for post in posts %}
         <article class="content-section post-card">
           <header class="post-author">
-            <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}" alt="">
+            <img class="rounded-circle article-img" src="{% if post.author.profile.image.name == 'default.jpg' %}{% static 'users/default.jpg' %}{% else %}{{ post.author.profile.image.url }}{% endif %}" alt="">
             <div class="article-metadata">
               <a href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
               <small>{{ post.date_posted|date:"F d, Y" }}</small>

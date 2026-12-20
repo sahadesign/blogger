@@ -1,10 +1,11 @@
 {% extends "blog/base.html" %}
 {% load crispy_forms_tags %}
+{% load static %}
 {% block content %}
     <div class="content-section profile-card">
         <h2 class="profile-section-title">Profile</h2>
         <div class="media profile-header">
-            <img class="rounded-circle account-img" src="{{ user.profile.image.url }}" alt="{{ user.username }} profile picture">
+            <img class="rounded-circle account-img" src="{% if user.profile.image.name == 'default.jpg' %}{% static 'users/default.jpg' %}{% else %}{{ user.profile.image.url }}{% endif %}" alt="{{ user.username }} profile picture">
             <div class="media-body">
                 <h2 class="account-heading">{{ user.username }}</h2>
                 <p class="text-secondary">{{ user.email }}</p>
