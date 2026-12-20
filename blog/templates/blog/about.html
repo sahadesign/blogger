@@ -1,4 +1,10 @@
 {% extends "blog/base.html" %}
 {% block content %}
-    <h1>About Page</h1>
+    <section class="content-section">
+      <h1>About Blogger</h1>
+      <p>Blogger is a community space for sharing ideas, experiences, and knowledge through writing.</p>
+      <p>Browse posts from the community, create an account to publish your own articles, and join the conversation with likes and comments.</p>
+      <p>Whether you are sharing a quick thought or a detailed guide, Blogger makes it easy to put your ideas out there.</p>
+      <a class="btn btn-outline-info" href="{% url 'blog-home' %}">Explore the latest posts</a>
+    </section>
 {% endblock content %}
