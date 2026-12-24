@@ -28,5 +28,3 @@ Python · Django · PostgreSQL · Cloudinary · WhiteNoise · Render
 ## Deployment
 
 The repository includes a Render Blueprint (`render.yaml`) and build script (`build.sh`). The app is deployed on Render, with Neon PostgreSQL and Cloudinary for persistent data and media.
-
-> **Note:** Password reset is temporarily unavailable while email delivery is not configured.
