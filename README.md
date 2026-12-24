@@ -18,13 +18,6 @@ Blogger lets people create accounts, publish articles, and interact with posts. 
 
 Python · Django · PostgreSQL · Cloudinary · WhiteNoise · Render
 
-## Run locally
-
-1. Install dependencies: `pip install -r requirements.txt`
-2. Configure the environment variables `SECRET_KEY` and `DATABASE_URL` for a PostgreSQL database. Set `DEBUG=True` for local development. Set `CLOUDINARY_URL` to enable persistent image uploads; without it, uploads use local storage.
-3. Run migrations: `python manage.py migrate`
-4. Start the app: `python manage.py runserver`
-
 ## Deployment
 
 The repository includes a Render Blueprint (`render.yaml`) and build script (`build.sh`). The app is deployed on Render, with Neon PostgreSQL and Cloudinary for persistent data and media.
